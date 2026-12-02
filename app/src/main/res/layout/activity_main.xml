@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+    <!-- التخطيط الرئيسي للتطبيق -->
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical"
+android:background="#21143A">
+
+<!-- المكان الذي ستظهر فيه الصفحات المختلفة -->
+<FrameLayout
+    android:id="@+id/fragmentContainer"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"/>
+
+<!-- شريط التنقل السفلي -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="75dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="#180B2B"
+    android:padding="5dp">
+
+    <!-- الصفحة الرئيسية -->
+    <TextView
+        android:id="@+id/navHome"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="⌂\nHome"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- صفحة التصنيفات -->
+    <TextView
+        android:id="@+id/navCategories"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="▦\nCategories"
+        android:textColor="#D8C9F0"
+        android:textSize="14sp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- صفحة ترتيب اللاعبين -->
+    <TextView
+        android:id="@+id/navRanking"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="🏆\nRanking"
+        android:textColor="#D8C9F0"
+        android:textSize="14sp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- صفحة الملف الشخصي -->
+    <TextView
+        android:id="@+id/navProfile"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="♙\nProfile"
+        android:textColor="#D8C9F0"
+        android:textSize="14sp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>
+
+</LinearLayout>

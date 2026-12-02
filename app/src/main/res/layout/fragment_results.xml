@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- الصفحة الرئيسية لعرض نتائج اللاعب -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <!-- ترتيب محتويات صفحة النتائج -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="QUIZ RESULTS"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
+
+        <!-- رسالة للاعب بعد انتهاء اللعبة -->
+        <TextView
+            android:id="@+id/resultMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Great Job!"
+            android:textColor="#D8C9F0"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="35dp"/>
+
+        <!-- عرض مجموع النقاط -->
+        <TextView
+            android:id="@+id/finalScore"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="80 / 100"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
+
+        <!-- عنوان قسم الإحصائيات -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="YOUR PERFORMANCE"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="40dp"/>
+
+        <!-- عدد الإجابات الصحيحة -->
+        <TextView
+            android:id="@+id/correctAnswers"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="Correct Answers: 8"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:layout_marginTop="20dp"/>
+
+        <!-- عدد الإجابات الخاطئة -->
+        <TextView
+            android:id="@+id/wrongAnswers"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="Wrong Answers: 2"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- زر إعادة اللعب -->
+        <Button
+            android:id="@+id/playAgainButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="PLAY AGAIN"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#21143A"
+            android:layout_marginTop="35dp"/>
+
+        <!-- زر العودة إلى الصفحة الرئيسية -->
+        <Button
+            android:id="@+id/homeButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="BACK TO HOME"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#21143A"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+</ScrollView>

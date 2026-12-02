@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صفحة عرض نتائج المنافسة الجماعية -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B">
+
+    <!-- الحاوية الرئيسية لمحتويات الصفحة -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BATTLE RESULTS"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- قسم الفائز -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#21143A"
+            android:padding="22dp"
+            android:layout_marginBottom="28dp">
+
+            <!-- رمز الفائز -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏆"
+                android:textSize="55sp"/>
+
+            <!-- عنوان الفائز -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WINNER"
+                android:textColor="#D8C9F0"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginTop="10dp"/>
+
+            <!-- اسم الفائز -->
+            <TextView
+                android:id="@+id/winnerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Player One"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"/>
+
+            <!-- نتيجة الفائز -->
+            <TextView
+                android:id="@+id/winnerScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="850 POINTS"
+                android:textColor="#D8C9F0"
+                android:textSize="18sp"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+
+        <!-- عنوان ترتيب اللاعبين -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="LEADERBOARD"
+            android:textColor="#FFFFFF"
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- المركز الأول -->
+        <TextView
+            android:id="@+id/firstPlace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🥇 1. Player One       850"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#21143A"
+            android:padding="16dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- المركز الثاني -->
+        <TextView
+            android:id="@+id/secondPlace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🥈 2. Player Two       720"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#21143A"
+            android:padding="16dp"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- المركز الثالث -->
+        <TextView
+            android:id="@+id/thirdPlace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🥉 3. Player Three     600"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#21143A"
+            android:padding="16dp"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- زر العودة إلى الصفحة الرئيسية -->
+        <Button
+            android:id="@+id/homeButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="HOME"
+            android:textColor="#180B2B"
+            android:backgroundTint="#D8C9F0"/>
+
+        <!-- زر إعادة اللعب -->
+        <Button
+            android:id="@+id/playAgainButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PLAY AGAIN"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#B99AEF"
+            android:layout_marginTop="12dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

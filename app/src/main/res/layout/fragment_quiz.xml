@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- الصفحة الرئيسية للعبة الأسئلة -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <!-- ترتيب عناصر اللعبة بشكل عمودي -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <!-- اسم التصنيف المختار -->
+        <TextView
+            android:id="@+id/quizCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SCIENCE QUIZ"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <!-- رقم السؤال الحالي -->
+        <TextView
+            android:id="@+id/questionNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Question 1 / 10"
+            android:textColor="#D8C9F0"
+            android:textSize="16sp"
+            android:layout_marginTop="25dp"/>
+
+        <!-- الوقت المتبقي للإجابة -->
+        <TextView
+            android:id="@+id/questionTimer"
+            android:layout_width="100dp"
+            android:layout_height="60dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="00:30"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <!-- مؤشر تقدم الأسئلة -->
+        <ProgressBar
+            android:id="@+id/quizProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:max="10"
+            android:progress="1"
+            android:progressTint="#D8C9F0"
+            android:progressBackgroundTint="#21143A"
+            android:layout_marginTop="25dp"/>
+
+        <!-- مساحة عرض نص السؤال -->
+        <TextView
+            android:id="@+id/questionText"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:padding="20dp"
+            android:text="What is the closest planet to the Sun?"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"/>
+
+        <!-- الخيار الأول للإجابة -->
+        <TextView
+            android:id="@+id/answerA"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="A. Earth"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:layout_marginTop="25dp"/>
+
+        <!-- الخيار الثاني للإجابة -->
+        <TextView
+            android:id="@+id/answerB"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="B. Mercury"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- الخيار الثالث للإجابة -->
+        <TextView
+            android:id="@+id/answerC"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="C. Mars"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- الخيار الرابع للإجابة -->
+        <TextView
+            android:id="@+id/answerD"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:gravity="center"
+            android:background="#21143A"
+            android:text="D. Venus"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- زر الانتقال للسؤال التالي -->
+        <Button
+            android:id="@+id/nextQuestionButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="NEXT QUESTION"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#21143A"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+</ScrollView>

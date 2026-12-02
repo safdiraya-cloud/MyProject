@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صفحة إنشاء غرفة أو الانضمام إلى غرفة منافسة -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B">
+
+    <!-- الحاوية الرئيسية -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MULTIPLAYER"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- وصف الصفحة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Play with your friends and compete together!"
+            android:textColor="#D8C9F0"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- قسم إنشاء غرفة جديدة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#21143A"
+            android:padding="22dp"
+            android:layout_marginBottom="24dp">
+
+            <!-- عنوان إنشاء الغرفة -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CREATE A ROOM"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- وصف إنشاء الغرفة -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Create a new room and invite your friends using a room code."
+                android:textColor="#D8C9F0"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- زر إنشاء غرفة -->
+            <Button
+                android:id="@+id/createRoomButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CREATE ROOM"
+                android:textColor="#180B2B"
+                android:backgroundTint="#D8C9F0"/>
+
+        </LinearLayout>
+
+        <!-- قسم الانضمام إلى غرفة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#21143A"
+            android:padding="22dp">
+
+            <!-- عنوان الانضمام -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JOIN A ROOM"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- وصف الانضمام -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enter the room code shared by your friend."
+                android:textColor="#D8C9F0"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:layout_marginBottom="18dp"/>
+
+            <!-- خانة إدخال كود الغرفة -->
+            <EditText
+                android:id="@+id/roomCodeInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter Room Code"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#D8C9F0"
+                android:inputType="textCapCharacters"
+                android:singleLine="true"
+                android:padding="14dp"
+                android:backgroundTint="#B99AEF"/>
+
+            <!-- زر الانضمام إلى الغرفة -->
+            <Button
+                android:id="@+id/joinRoomButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="JOIN ROOM"
+                android:textColor="#180B2B"
+                android:backgroundTint="#D8C9F0"
+                android:layout_marginTop="16dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

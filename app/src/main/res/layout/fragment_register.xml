@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- التخطيط الرئيسي الذي يحتوي جميع عناصر شاشة إنشاء الحساب -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="28dp"
+    android:background="#21143A">
+
+    <!-- عنوان الشاشة Create Account -->
+    <!-- TextView يُستخدم لعرض النصوص على الشاشة -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create Account"
+        android:textColor="#FFFFFF"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="35dp"/>
+
+    <!-- حقل إدخال البريد الإلكتروني -->
+    <!-- emailInput هو المعرف الذي نستخدمه للوصول إلى الحقل في Java -->
+    <EditText
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- حقل إدخال كلمة المرور -->
+    <!-- textPassword يخفي الأحرف أثناء الكتابة -->
+    <EditText
+        android:id="@+id/passwordInput"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:layout_marginBottom="22dp"/>
+
+    <!-- زر إنشاء حساب جديد -->
+    <!-- registerButton هو المعرف الذي نستخدمه لربط الزر مع Java -->
+    <Button
+        android:id="@+id/registerButton"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Register"/>
+
+</LinearLayout>

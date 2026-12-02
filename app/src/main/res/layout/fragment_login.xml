@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- LinearLayout هو العنصر الرئيسي الذي يحتوي جميع عناصر شاشة تسجيل الدخول -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="28dp"
+    android:background="#180B2B">
+
+    <!-- عنوان التطبيق TRIVIA -->
+    <!-- TextView يستخدم لعرض النصوص على الشاشة -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TRIVIA"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="35dp"/>
+
+    <!-- حقل إدخال البريد الإلكتروني -->
+    <!-- EditText يسمح للمستخدم بإدخال البيانات -->
+    <EditText
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:backgroundTint="#B99AEF"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#D8C9F0"/>
+
+    <!-- حقل إدخال كلمة المرور -->
+    <!-- textPassword يخفي الأحرف أثناء الكتابة -->
+    <EditText
+        android:id="@+id/passwordInput"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="16dp"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:backgroundTint="#B99AEF"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#D8C9F0"/>
+
+    <!-- زر تسجيل الدخول -->
+    <!-- عند الضغط عليه يتم تنفيذ عملية تسجيل الدخول في Java -->
+    <Button
+        android:id="@+id/loginButton"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="25dp"
+        android:text="LOGIN"/>
+
+    <!-- رابط استعادة كلمة المرور -->
+    <!-- clickable يسمح بالتفاعل مع العنصر عند الضغط عليه -->
+    <!-- focusable يسمح بالوصول إليه باستخدام أدوات التنقل -->
+    <TextView
+        android:id="@+id/forgotPasswordLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Forgot Password?"
+        android:textColor="#B99AEF"
+        android:textSize="15sp"
+        android:layout_marginTop="18dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- رابط الانتقال إلى شاشة إنشاء حساب جديد -->
+    <TextView
+        android:id="@+id/registerLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Don't have an account? Register"
+        android:textColor="#D8C9F0"
+        android:textSize="15sp"
+        android:layout_marginTop="25dp"/>
+
+</LinearLayout>
