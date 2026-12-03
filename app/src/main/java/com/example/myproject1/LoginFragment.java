@@ -1,138 +1,137 @@
 package com.example.myproject1; // تحديد اسم الحزمة التي يوجد فيها الملف
 
-import android.os.Bundle; // لاستقبال وحفظ حالة الشاشة
-import android.text.TextUtils; // لفحص إذا كان النص فارغاً
-import android.view.LayoutInflater; // لتحويل ملف XML إلى واجهة
+import android.os.Bundle; // لاستقبال حالة الشاشة
+import android.text.TextUtils; // لفحص النصوص الفارغة
+import android.view.LayoutInflater; // لإنشاء الواجهة من XML
 import android.view.View; // للتعامل مع عناصر الواجهة
-import android.view.ViewGroup; // مجموعة العناصر التي تحتوي الواجهة
+import android.view.ViewGroup; // الحاوية التي تحتوي الواجهة
 import android.widget.Button; // لاستخدام الأزرار
-import android.widget.EditText; // لاستخدام حقول إدخال النص
-import android.widget.TextView; // لاستخدام النصوص القابلة للضغط
-import android.widget.Toast; // لإظهار رسائل قصيرة للمستخدم
+import android.widget.EditText; // لحقول إدخال النص
+import android.widget.TextView; // للنصوص القابلة للضغط
+import android.widget.Toast; // لإظهار الرسائل القصيرة
 
-import androidx.annotation.NonNull; // للتأكيد أن القيمة لا تكون null
-import androidx.annotation.Nullable; // للسماح بأن تكون القيمة null
-import androidx.fragment.app.Fragment; // لاستخدام Fragment داخل التطبيق
+import androidx.annotation.NonNull; // للتأكيد أن القيمة ليست null
+import androidx.annotation.Nullable; // للسماح بالقيم null
+import androidx.fragment.app.Fragment; // لاستخدام Fragment
 
-import com.google.firebase.auth.FirebaseAuth; // ربط التطبيق بنظام تسجيل الدخول Firebase
+import com.google.firebase.auth.FirebaseAuth; // للاتصال بنظام Firebase Authentication
 
 // هذا الكلاس مسؤول عن شاشة تسجيل الدخول
-// يرث من Fragment حتى نتمكن من عرض الشاشة داخل التطبيق
 public class LoginFragment extends Fragment {
 
-    // تعريف حقول إدخال البريد الإلكتروني وكلمة المرور
+    // تعريف حقول البريد الإلكتروني وكلمة المرور
     private EditText emailInput, passwordInput;
 
-    // تعريف متغير للتعامل مع Firebase Authentication
+    // تعريف متغير Firebase Authentication
     private FirebaseAuth auth;
 
-    // Constructor: المُنشئ الخاص بالكلاس
+    // المُنشئ الخاص بالكلاس
     public LoginFragment() {}
 
-    // هذه الدالة تنشئ واجهة المستخدم الخاصة بالشاشة
+    // إنشاء واجهة تسجيل الدخول
     @Nullable
     @Override
     public View onCreateView(
-            @NonNull LayoutInflater inflater, // مسؤول عن إنشاء الواجهة من XML
-            @Nullable ViewGroup container, // الحاوية التي ستحتوي الشاشة
-            @Nullable Bundle savedInstanceState) { // حالة الشاشة المحفوظة إن وجدت
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        // ربط ملف XML الخاص بتسجيل الدخول مع كود Java
+        // ربط واجهة XML مع Java
         View view = inflater.inflate(
                 R.layout.fragment_login, container, false);
 
-        // الحصول على نسخة من Firebase Authentication
+        // الحصول على نسخة Firebase Authentication
         auth = FirebaseAuth.getInstance();
 
-        // ربط حقل البريد الإلكتروني الموجود في XML مع Java
+        // ربط حقول الإدخال مع عناصر XML
         emailInput = view.findViewById(R.id.emailInput);
-
-        // ربط حقل كلمة المرور الموجود في XML مع Java
         passwordInput = view.findViewById(R.id.passwordInput);
 
-        // ربط زر تسجيل الدخول الموجود في XML
+        // ربط زر تسجيل الدخول
         Button loginButton = view.findViewById(R.id.loginButton);
 
-        // ربط رابط إنشاء حساب جديد الموجود في XML
+        // ربط رابط إنشاء حساب جديد
         TextView registerLink = view.findViewById(R.id.registerLink);
+        // ربط رابط استعادة كلمة المرور الموجود في XML
+        TextView forgotPasswordLink = view.findViewById(R.id.forgotPasswordLink);
 
-        // عند الضغط على زر LOGIN يتم تنفيذ دالة تسجيل الدخول
-        loginButton.setOnClickListener(v -> loginUser());
+// عند الضغط على الرابط ننتقل إلى صفحة استعادة كلمة المرور
+        forgotPasswordLink.setOnClickListener(v -> {
 
-        // عند الضغط على رابط Register يتم تنفيذ الأوامر التالية
-        registerLink.setOnClickListener(v -> {
-
-            // الانتقال إلى شاشة إنشاء حساب جديد
-            getParentFragmentManager()
-                    .beginTransaction() // بدء عملية التنقل بين الشاشات
-                    .replace(R.id.fragmentContainer, // تحديد مكان عرض الشاشة الجديدة
-                            new RegisterFragment()) // إنشاء شاشة التسجيل
-                    .addToBackStack(null) // السماح بالرجوع للشاشة السابقة
-                    .commit(); // تنفيذ عملية الانتقال
+            // فتح صفحة استعادة كلمة المرور
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openFragment(
+                        new ForgotPasswordFragment());
+            }
         });
 
-        // إرجاع الواجهة حتى تظهر للمستخدم
+        // عند الضغط على زر تسجيل الدخول
+        loginButton.setOnClickListener(v -> loginUser());
+
+        // عند الضغط على رابط Register
+        registerLink.setOnClickListener(v -> {
+
+            // الانتقال إلى صفحة التسجيل عن طريق MainActivity
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openFragment(
+                        new RegisterFragment());
+            }
+        });
+
+        // إرجاع الواجهة لعرضها
         return view;
     }
 
-    // دالة مسؤولة عن تنفيذ عملية تسجيل الدخول
+    // دالة تنفيذ تسجيل الدخول
     private void loginUser() {
 
-        // الحصول على البريد الإلكتروني الذي أدخله المستخدم
-        // trim تحذف المسافات الزائدة من البداية والنهاية
+        // الحصول على البريد الإلكتروني وإزالة المسافات الزائدة
         String email = emailInput.getText().toString().trim();
 
-        // الحصول على كلمة المرور التي أدخلها المستخدم
+        // الحصول على كلمة المرور
         String password = passwordInput.getText().toString();
 
-        // فحص إذا كان حقل البريد الإلكتروني فارغاً
+        // التأكد من أن البريد الإلكتروني غير فارغ
         if (TextUtils.isEmpty(email)) {
-
-            // إظهار رسالة خطأ تحت حقل البريد الإلكتروني
             emailInput.setError("Enter your email");
-
-            // إيقاف تنفيذ الدالة إذا لم يدخل المستخدم بريده
             return;
         }
 
-        // فحص إذا كان حقل كلمة المرور فارغاً
+        // التأكد من أن كلمة المرور غير فارغة
         if (TextUtils.isEmpty(password)) {
-
-            // إظهار رسالة خطأ تحت حقل كلمة المرور
             passwordInput.setError("Enter your password");
-
-            // إيقاف تنفيذ الدالة إذا لم يدخل المستخدم كلمة المرور
             return;
         }
 
-        // إرسال البريد الإلكتروني وكلمة المرور إلى Firebase للتحقق منهما
+        // إرسال بيانات تسجيل الدخول إلى Firebase
         auth.signInWithEmailAndPassword(email, password)
 
-                // تنفيذ هذه الدالة عند انتهاء عملية تسجيل الدخول
-                // العملية غير متزامنة ولا توقف عمل التطبيق أثناء انتظار الرد
+                // تنفيذ الأوامر بعد انتهاء عملية تسجيل الدخول
                 .addOnCompleteListener(task -> {
 
-                    // فحص إذا كانت عملية تسجيل الدخول ناجحة
+                    // فحص نجاح تسجيل الدخول
                     if (task.isSuccessful()) {
 
-                        // إظهار رسالة نجاح تسجيل الدخول للمستخدم
+                        // إظهار رسالة نجاح
                         Toast.makeText(getContext(),
                                 "Login successful!",
                                 Toast.LENGTH_SHORT).show();
 
-                        // الانتقال إلى الشاشة الرئيسية HomeFragment
-                        getParentFragmentManager()
-                                .beginTransaction() // بدء عملية الانتقال
-                                .replace(R.id.fragmentContainer, // تحديد حاوية الشاشات
-                                        new HomeFragment()) // فتح الشاشة الرئيسية
-                                .commit(); // تنفيذ الانتقال
+                        // الانتقال إلى الصفحة الرئيسية عن طريق MainActivity
+                        if (getActivity() instanceof MainActivity) {
+                            ((MainActivity) getActivity()).showHome();
+                        }
 
                     } else {
 
-                        // إذا فشلت عملية تسجيل الدخول تظهر رسالة الخطأ
+                        // الحصول على رسالة الخطأ بأمان
+                        String errorMessage = task.getException() != null
+                                ? task.getException().getMessage()
+                                : "Unknown error";
+
+                        // إظهار رسالة فشل تسجيل الدخول
                         Toast.makeText(getContext(),
-                                "Login failed: " +
-                                        task.getException().getMessage(),
+                                "Login failed: " + errorMessage,
                                 Toast.LENGTH_LONG).show();
                     }
                 });

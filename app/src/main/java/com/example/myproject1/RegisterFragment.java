@@ -30,13 +30,12 @@ public class RegisterFragment extends Fragment {
         // منشئ فارغ مطلوب لإنشاء Fragment
     }
 
-    // Override تعني إعادة تعريف دالة موروثة من Fragment
     // onCreateView مسؤولة عن إنشاء واجهة المستخدم
     @Override
     public View onCreateView(
-            @NonNull LayoutInflater inflater, // مسؤول عن تحويل ملف XML إلى واجهة
-            ViewGroup container, // الحاوية التي ستحتوي الواجهة
-            Bundle savedInstanceState) { // تحتوي معلومات محفوظة عن حالة الشاشة
+            @NonNull LayoutInflater inflater,
+            ViewGroup container,
+            Bundle savedInstanceState) {
 
         // تحميل واجهة التسجيل من ملف XML وإرجاعها
         return inflater.inflate(R.layout.fragment_register, container, false);
@@ -45,8 +44,8 @@ public class RegisterFragment extends Fragment {
     // onViewCreated تُنفذ بعد إنشاء واجهة المستخدم
     @Override
     public void onViewCreated(
-            @NonNull View view, // الواجهة التي تم إنشاؤها
-            @Nullable Bundle savedInstanceState) { // معلومات الحالة المحفوظة
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
 
         // استدعاء الدالة الأصلية من الكلاس الأب Fragment
         super.onViewCreated(view, savedInstanceState);
@@ -65,7 +64,6 @@ public class RegisterFragment extends Fragment {
         registerButton.setOnClickListener(v -> {
 
             // قراءة البريد الإلكتروني وتحويله إلى String
-            // trim تحذف الفراغات من بداية النص ونهايته
             String email = emailInput.getText().toString().trim();
 
             // قراءة كلمة المرور وتحويلها إلى String
@@ -74,7 +72,6 @@ public class RegisterFragment extends Fragment {
             // التحقق إذا كان البريد أو كلمة المرور فارغين
             if (email.isEmpty() || password.isEmpty()) {
 
-                // عرض رسالة تطلب من المستخدم تعبئة جميع الحقول
                 Toast.makeText(getContext(),
                         "Please fill in all fields",
                         Toast.LENGTH_SHORT).show();
@@ -86,7 +83,6 @@ public class RegisterFragment extends Fragment {
             // التحقق أن كلمة المرور تتكون من 6 أحرف على الأقل
             if (password.length() < 6) {
 
-                // عرض رسالة توضح أن كلمة المرور قصيرة
                 Toast.makeText(getContext(),
                         "Password must be at least 6 characters",
                         Toast.LENGTH_SHORT).show();
@@ -97,7 +93,6 @@ public class RegisterFragment extends Fragment {
 
             // إرسال البريد الإلكتروني وكلمة المرور إلى Firebase
             // لإنشاء حساب مستخدم جديد
-            // addOnCompleteListener ينتظر نتيجة العملية بشكل غير متزامن
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
 
@@ -109,20 +104,22 @@ public class RegisterFragment extends Fragment {
                                     "Registration successful!",
                                     Toast.LENGTH_SHORT).show();
 
-                            // الانتقال إلى الشاشة الرئيسية HomeFragment
-                            getParentFragmentManager()
-                                    .beginTransaction()
-                                    .replace(R.id.fragmentContainer,
-                                            new HomeFragment())
-                                    .commit();
+                            // الانتقال إلى الصفحة الرئيسية عن طريق MainActivity
+                            // استخدام showHome يحافظ على مسؤولية التنقل داخل MainActivity
+                            if (getActivity() instanceof MainActivity) {
+
+                                ((MainActivity) getActivity()).showHome();
+                            }
 
                         } else {
 
-                            // إذا فشل التسجيل، عرض رسالة الخطأ
-                            // getMessage يعرض سبب الخطأ
+                            // إذا فشل التسجيل، عرض سبب الخطأ
+                            String errorMessage = task.getException() != null
+                                    ? task.getException().getMessage()
+                                    : "Unknown error";
+
                             Toast.makeText(getContext(),
-                                    "Registration failed: "
-                                            + task.getException().getMessage(),
+                                    "Registration failed: " + errorMessage,
                                     Toast.LENGTH_LONG).show();
                         }
                     });

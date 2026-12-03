@@ -1,81 +1,237 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-    <!-- التخطيط الرئيسي للتطبيق -->
-<LinearLayout
-xmlns:android="http://schemas.android.com/apk/res/android"
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:orientation="vertical"
-android:background="#21143A">
-
-<!-- المكان الذي ستظهر فيه الصفحات المختلفة -->
-<FrameLayout
-    android:id="@+id/fragmentContainer"
+<!-- الحاوية الرئيسية للتطبيق، وتسمح بفتح القائمة الجانبية -->
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_weight="1"/>
+    android:layout_height="match_parent"
+    android:background="#180B2B">
 
-<!-- شريط التنقل السفلي -->
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="75dp"
-    android:orientation="horizontal"
-    android:gravity="center"
-    android:background="#180B2B"
-    android:padding="5dp">
-
-    <!-- الصفحة الرئيسية -->
-    <TextView
-        android:id="@+id/navHome"
-        android:layout_width="0dp"
+    <!-- المحتوى الرئيسي الذي ستظهر داخله صفحات التطبيق -->
+    <LinearLayout
+        android:id="@+id/topBarContainer"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="⌂\nHome"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:clickable="true"
-        android:focusable="true"/>
+        android:orientation="vertical"
+        android:background="#180B2B">
 
-    <!-- صفحة التصنيفات -->
-    <TextView
-        android:id="@+id/navCategories"
-        android:layout_width="0dp"
+        <!-- الشريط العلوي الذي يحتوي على زر القائمة واسم التطبيق -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#21143A"
+            android:padding="12dp">
+
+            <!-- زر فتح القائمة الجانبية -->
+            <TextView
+                android:id="@+id/menuButton"
+                android:layout_width="45dp"
+                android:layout_height="match_parent"
+                android:text="☰"
+                android:textSize="28sp"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- اسم التطبيق TRIVIA -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TRIVIA"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginStart="15dp"/>
+
+        </LinearLayout>
+
+        <!-- الحاوية التي ستظهر فيها جميع صفحات Fragments -->
+        <FrameLayout
+            android:id="@+id/fragmentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+    </LinearLayout>
+
+    <!-- القائمة الجانبية التي تحتوي على صفحات التطبيق -->
+    <!-- استخدام ScrollView للسماح بالتمرير عند وجود صفحات كثيرة -->
+    <ScrollView
+        android:layout_width="280dp"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="▦\nCategories"
-        android:textColor="#D8C9F0"
-        android:textSize="14sp"
-        android:clickable="true"
-        android:focusable="true"/>
+        android:layout_gravity="start"
+        android:background="#21143A"
+        android:fillViewport="true">
 
-    <!-- صفحة ترتيب اللاعبين -->
-    <TextView
-        android:id="@+id/navRanking"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="🏆\nRanking"
-        android:textColor="#D8C9F0"
-        android:textSize="14sp"
-        android:clickable="true"
-        android:focusable="true"/>
+        <LinearLayout
+            android:id="@+id/navigationDrawer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <!-- صفحة الملف الشخصي -->
-    <TextView
-        android:id="@+id/navProfile"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:text="♙\nProfile"
-        android:textColor="#D8C9F0"
-        android:textSize="14sp"
-        android:clickable="true"
-        android:focusable="true"/>
+            <!-- عنوان القائمة الجانبية -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:text="TRIVIA MENU"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
 
-</LinearLayout>
+            <!-- عنوان قسم صفحات اللاعبين -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="MAIN MENU"
+                android:textColor="#A78BCB"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center_vertical"/>
 
-</LinearLayout>
+            <!-- الانتقال إلى الصفحة الرئيسية Home -->
+            <TextView
+                android:id="@+id/navHome"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="⌂   Home"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة التصنيفات Categories -->
+            <TextView
+                android:id="@+id/navCategories"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="▦   Categories"
+                android:textColor="#D8C9F0"
+                android:textSize="18sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة اللعب Arena -->
+            <TextView
+                android:id="@+id/navArena"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="⚔   Arena"
+                android:textColor="#D8C9F0"
+                android:textSize="18sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة الملف الشخصي Profile -->
+            <TextView
+                android:id="@+id/navProfile"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="♙   Profile"
+                android:textColor="#D8C9F0"
+                android:textSize="18sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- خط فاصل بين قسم اللاعبين وقسم الإدارة -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#604879"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"/>
+
+            <!-- عنوان قسم الإدارة الخاص بصاحبة التطبيق -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="ADMIN PANEL"
+                android:textColor="#B99AE5"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center_vertical"/>
+
+            <!-- الانتقال إلى لوحة تحكم الإدارة Dashboard -->
+            <TextView
+                android:id="@+id/navAdminDashboard"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="⚙   Dashboard"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة إضافة أسئلة جديدة -->
+            <TextView
+                android:id="@+id/navAddQuestions"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="+   Add Questions"
+                android:textColor="#D8C9F0"
+                android:textSize="17sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة إدارة الأسئلة وتعديلها وحذفها -->
+            <TextView
+                android:id="@+id/navManageQuestions"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="✎   Manage Questions"
+                android:textColor="#D8C9F0"
+                android:textSize="17sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة إدارة التصنيفات -->
+            <TextView
+                android:id="@+id/navManageCategories"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="▤   Manage Categories"
+                android:textColor="#D8C9F0"
+                android:textSize="17sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- الانتقال إلى صفحة إدارة اللاعبين -->
+            <TextView
+                android:id="@+id/navManagePlayers"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="♙   Manage Players"
+                android:textColor="#D8C9F0"
+                android:textSize="17sp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <!-- صفحة المتصدرين Leaderboard ملغاة من المشروع -->
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.drawerlayout.widget.DrawerLayout>

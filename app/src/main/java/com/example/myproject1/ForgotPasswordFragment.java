@@ -1,87 +1,81 @@
 package com.example.myproject1; // تحديد اسم الحزمة التي ينتمي إليها الملف
 
-// استيراد المكتبات اللازمة
-import android.os.Bundle;
-import android.text.TextUtils; // للتحقق من النصوص الفارغة
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Toast; // لعرض رسائل قصيرة للمستخدم
+import android.os.Bundle; // لاستقبال حالة الشاشة
+import android.text.TextUtils; // لفحص النصوص الفارغة
+import android.view.LayoutInflater; // لإنشاء الواجهة من XML
+import android.view.View; // للتعامل مع عناصر الواجهة
+import android.view.ViewGroup; // الحاوية التي تحتوي الواجهة
+import android.widget.Button; // لاستخدام الأزرار
+import android.widget.EditText; // لحقل إدخال البريد الإلكتروني
+import android.widget.Toast; // لإظهار رسائل قصيرة
 
-// استيراد مكتبات Fragment
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import androidx.annotation.NonNull; // للتأكيد أن القيمة ليست null
+import androidx.annotation.Nullable; // للسماح بالقيم null
+import androidx.fragment.app.Fragment; // لاستخدام Fragment
 
-// استيراد Firebase Authentication لإدارة حسابات المستخدمين
-import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuth; // للاتصال بنظام Firebase Authentication
 
-// الكلاس ForgotPasswordFragment يرث من Fragment
-// الوراثة تسمح له باستخدام وظائف الكلاس الأب Fragment
+// هذا الكلاس مسؤول عن شاشة استعادة كلمة المرور
 public class ForgotPasswordFragment extends Fragment {
 
-    // تعريف متغيرات خاصة بعناصر الشاشة
-    private EditText etResetEmail; // حقل إدخال البريد الإلكتروني
-    private Button btnResetPassword; // زر إرسال رابط إعادة تعيين كلمة المرور
-    private FirebaseAuth mAuth; // متغير للتعامل مع Firebase
+    // تعريف حقل إدخال البريد الإلكتروني
+    private EditText etResetEmail;
 
-    // المنشئ الخاص بالكلاس
-    public ForgotPasswordFragment() {
-        // Required empty public constructor
-        // منشئ فارغ مطلوب لإنشاء Fragment
-    }
+    // تعريف زر إرسال رابط إعادة تعيين كلمة المرور
+    private Button btnResetPassword;
 
-    // Override تعني إعادة تعريف دالة موروثة من Fragment
-    // onCreateView مسؤولة عن إنشاء واجهة المستخدم
+    // تعريف متغير Firebase Authentication
+    private FirebaseAuth mAuth;
+
+    // المُنشئ الفارغ المطلوب لإنشاء Fragment
+    public ForgotPasswordFragment() {}
+
+    // إنشاء واجهة استعادة كلمة المرور
+    @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater,
-                             ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        // تحميل واجهة استعادة كلمة المرور من ملف XML
+        // تحميل واجهة XML الخاصة باستعادة كلمة المرور
         View view = inflater.inflate(
                 R.layout.fragment_forgot_password,
                 container,
                 false
         );
 
-        // ربط حقل البريد الإلكتروني الموجود في XML بمتغير Java
+        // ربط حقل البريد الإلكتروني مع Java
         etResetEmail = view.findViewById(R.id.etResetEmail);
 
-        // ربط زر استعادة كلمة المرور الموجود في XML بمتغير Java
+        // ربط زر استعادة كلمة المرور مع Java
         btnResetPassword = view.findViewById(R.id.btnResetPassword);
 
-        // الحصول على نسخة من Firebase Authentication
+        // الحصول على نسخة Firebase Authentication
         mAuth = FirebaseAuth.getInstance();
 
-        // تحديد العملية التي تحدث عند الضغط على زر استعادة كلمة المرور
+        // تحديد ما يحدث عند الضغط على زر استعادة كلمة المرور
         btnResetPassword.setOnClickListener(v -> {
 
-            // قراءة البريد الإلكتروني وتحويله إلى نص
-            // trim تحذف الفراغات من بداية النص ونهايته
+            // قراءة البريد الإلكتروني وإزالة المسافات الزائدة
             String email = etResetEmail.getText().toString().trim();
 
-            // فحص إذا كان حقل البريد الإلكتروني فارغاً
+            // التأكد من أن البريد الإلكتروني غير فارغ
             if (TextUtils.isEmpty(email)) {
-
-                // عرض رسالة خطأ أسفل حقل البريد الإلكتروني
                 etResetEmail.setError("Please enter your email");
-
-                // إيقاف تنفيذ العملية إذا كان الحقل فارغاً
                 return;
             }
 
-            // إرسال طلب إلى Firebase لإرسال رابط إعادة تعيين كلمة المرور
-            // addOnCompleteListener لمتابعة نتيجة العملية بشكل غير متزامن
+            // إرسال طلب إعادة تعيين كلمة المرور إلى Firebase
             mAuth.sendPasswordResetEmail(email)
+
+                    // متابعة نتيجة العملية بعد انتهاء Firebase
                     .addOnCompleteListener(task -> {
 
-                        // التحقق إذا كانت عملية إرسال البريد الإلكتروني ناجحة
+                        // فحص نجاح إرسال الطلب
                         if (task.isSuccessful()) {
 
-                            // عرض رسالة نجاح للمستخدم
+                            // إظهار رسالة نجاح للمستخدم
                             Toast.makeText(
                                     requireContext(),
                                     "Password reset email sent!",
@@ -90,17 +84,22 @@ public class ForgotPasswordFragment extends Fragment {
 
                         } else {
 
-                            // إذا فشلت العملية، عرض رسالة تحتوي على سبب الخطأ
+                            // الحصول على رسالة الخطأ بأمان
+                            String errorMessage = task.getException() != null
+                                    ? task.getException().getMessage()
+                                    : "Unknown error";
+
+                            // إظهار رسالة الخطأ
                             Toast.makeText(
                                     requireContext(),
-                                    "Error: " + task.getException().getMessage(),
+                                    "Error: " + errorMessage,
                                     Toast.LENGTH_LONG
                             ).show();
                         }
                     });
         });
 
-        // إرجاع الواجهة حتى تظهر على الشاشة
+        // إرجاع الواجهة لعرضها
         return view;
     }
 }
