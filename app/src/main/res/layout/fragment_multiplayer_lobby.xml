@@ -11,131 +11,131 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center_horizontal"
+        android:orientation="vertical"
         android:padding="24dp">
 
         <!-- عنوان غرفة المنافسة -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
             android:text="MULTIPLAYER LOBBY"
             android:textColor="#FFFFFF"
             android:textSize="26sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp"/>
+            android:textStyle="bold" />
 
         <!-- اسم الغرفة -->
         <TextView
             android:id="@+id/roomName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
             android:text="Trivia Battle Room"
             android:textColor="#D8C9F0"
-            android:textSize="20sp"
-            android:layout_marginTop="30dp"/>
+            android:textSize="20sp" />
 
         <!-- رمز الغرفة الذي يستخدمه اللاعبون للانضمام -->
         <TextView
             android:id="@+id/roomCode"
             android:layout_width="match_parent"
             android:layout_height="80dp"
-            android:gravity="center"
+            android:layout_marginTop="20dp"
             android:background="#21143A"
+            android:gravity="center"
             android:text="ROOM CODE: 123456"
             android:textColor="#FFFFFF"
             android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp"/>
+            android:textStyle="bold" />
 
         <!-- عنوان قائمة اللاعبين -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
             android:text="PLAYERS IN ROOM"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="35dp"/>
+            android:textStyle="bold" />
 
         <!-- عرض عدد اللاعبين الحالي -->
         <TextView
             android:id="@+id/playerCount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:text="Players: 2 / 4"
             android:textColor="#D8C9F0"
-            android:textSize="16sp"
-            android:layout_marginTop="12dp"/>
+            android:textSize="16sp" />
 
         <!-- اللاعب الأول -->
         <TextView
             android:id="@+id/playerOne"
             android:layout_width="match_parent"
             android:layout_height="65dp"
-            android:gravity="center"
+            android:layout_marginTop="20dp"
             android:background="#21143A"
+            android:gravity="center"
             android:text="Player 1 - Host"
             android:textColor="#FFFFFF"
-            android:textSize="17sp"
-            android:layout_marginTop="20dp"/>
+            android:textSize="17sp" />
 
         <!-- اللاعب الثاني -->
         <TextView
             android:id="@+id/playerTwo"
             android:layout_width="match_parent"
             android:layout_height="65dp"
-            android:gravity="center"
+            android:layout_marginTop="12dp"
             android:background="#21143A"
+            android:gravity="center"
             android:text="Player 2 - Waiting"
             android:textColor="#FFFFFF"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp"/>
+            android:textSize="17sp" />
 
         <!-- اللاعب الثالث -->
         <TextView
             android:id="@+id/playerThree"
             android:layout_width="match_parent"
             android:layout_height="65dp"
-            android:gravity="center"
+            android:layout_marginTop="12dp"
             android:background="#21143A"
+            android:gravity="center"
             android:text="Waiting for player..."
             android:textColor="#D8C9F0"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp"/>
+            android:textSize="17sp" />
 
         <!-- اللاعب الرابع -->
         <TextView
             android:id="@+id/playerFour"
             android:layout_width="match_parent"
             android:layout_height="65dp"
-            android:gravity="center"
+            android:layout_marginTop="12dp"
             android:background="#21143A"
+            android:gravity="center"
             android:text="Waiting for player..."
             android:textColor="#D8C9F0"
-            android:textSize="17sp"
-            android:layout_marginTop="12dp"/>
+            android:textSize="17sp" />
 
         <!-- زر تأكيد استعداد اللاعب -->
         <Button
             android:id="@+id/readyButton"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:text="I'M READY"
-            android:textColor="#FFFFFF"
+            android:layout_marginTop="30dp"
             android:backgroundTint="#21143A"
-            android:layout_marginTop="30dp"/>
+            android:text="I'M READY"
+            android:textColor="#FFFFFF" />
 
         <!-- زر بدء المنافسة لصاحب الغرفة -->
         <Button
             android:id="@+id/startGameButton"
             android:layout_width="match_parent"
             android:layout_height="60dp"
-            android:text="START GAME"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#21143A"
             android:layout_marginTop="12dp"
-            android:layout_marginBottom="25dp"/>
+            android:layout_marginBottom="25dp"
+            android:backgroundTint="#21143A"
+            android:text="START GAME"
+            android:textColor="#FFFFFF" />
 
     </LinearLayout>
 </ScrollView>

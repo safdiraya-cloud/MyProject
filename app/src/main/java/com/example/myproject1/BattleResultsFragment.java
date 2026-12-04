@@ -1,64 +1,167 @@
 package com.example.myproject1;
 
+// استيراد الأدوات اللازمة
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link BattleResultsFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+// صفحة نتائج المنافسة الجماعية
 public class BattleResultsFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    // تعريف عناصر عرض الفائز
+    private TextView winnerName;
+    private TextView winnerScore;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // تعريف عناصر ترتيب اللاعبين
+    private TextView firstPlace;
+    private TextView secondPlace;
+    private TextView thirdPlace;
 
+    // تعريف الأزرار
+    private Button homeButton;
+    private Button playAgainButton;
+
+    // إنشاء الصفحة
     public BattleResultsFragment() {
-        // Required empty public constructor
+        // مطلوب وجود constructor فارغ
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment BattleResultsFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static BattleResultsFragment newInstance(String param1, String param2) {
+    // استقبال نتائج المنافسة لاحقاً
+    public static BattleResultsFragment newInstance(
+            String winner,
+            int winnerPoints,
+            String first,
+            int firstPoints,
+            String second,
+            int secondPoints,
+            String third,
+            int thirdPoints) {
+
         BattleResultsFragment fragment = new BattleResultsFragment();
+
+        // تخزين النتائج لإرسالها إلى الصفحة
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
+
+        args.putString("winner", winner);
+        args.putInt("winnerPoints", winnerPoints);
+
+        args.putString("first", first);
+        args.putInt("firstPoints", firstPoints);
+
+        args.putString("second", second);
+        args.putInt("secondPoints", secondPoints);
+
+        args.putString("third", third);
+        args.putInt("thirdPoints", thirdPoints);
+
         fragment.setArguments(args);
+
         return fragment;
     }
 
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+
+        // فتح تصميم صفحة النتائج
+        return inflater.inflate(
+                R.layout.fragment_battle_results,
+                container,
+                false
+        );
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_battle_results, container, false);
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        // ربط عناصر XML مع Java
+        winnerName = view.findViewById(R.id.winnerName);
+        winnerScore = view.findViewById(R.id.winnerScore);
+
+        firstPlace = view.findViewById(R.id.firstPlace);
+        secondPlace = view.findViewById(R.id.secondPlace);
+        thirdPlace = view.findViewById(R.id.thirdPlace);
+
+        homeButton = view.findViewById(R.id.homeButton);
+        playAgainButton = view.findViewById(R.id.playAgainButton);
+
+        // استقبال النتائج إذا تم إرسالها
+        if (getArguments() != null) {
+
+            Bundle args = getArguments();
+
+            // عرض اسم الفائز ونقاطه
+            String winner = args.getString("winner", "—");
+            int winnerPoints = args.getInt("winnerPoints", 0);
+
+            winnerName.setText(winner);
+            winnerScore.setText(winnerPoints + " POINTS");
+
+            // عرض المركز الأول
+            String first = args.getString("first", "—");
+            int firstPoints = args.getInt("firstPoints", 0);
+
+            firstPlace.setText(
+                    "🥇 1. " + first + "       " + firstPoints
+            );
+
+            // عرض المركز الثاني
+            String second = args.getString("second", "—");
+            int secondPoints = args.getInt("secondPoints", 0);
+
+            secondPlace.setText(
+                    "🥈 2. " + second + "       " + secondPoints
+            );
+
+            // عرض المركز الثالث
+            String third = args.getString("third", "—");
+            int thirdPoints = args.getInt("thirdPoints", 0);
+
+            thirdPlace.setText(
+                    "🥉 3. " + third + "       " + thirdPoints
+            );
+
+        } else {
+
+            // عرض قيم فارغة إلى حين وصول النتائج
+            winnerName.setText("Waiting for results");
+            winnerScore.setText("0 POINTS");
+
+            firstPlace.setText("🥇 1. —");
+            secondPlace.setText("🥈 2. —");
+            thirdPlace.setText("🥉 3. —");
+        }
+
+        // زر العودة إلى الصفحة الرئيسية
+        homeButton.setOnClickListener(v -> {
+
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).showHome();
+            }
+        });
+
+        // زر إعادة اللعب
+        playAgainButton.setOnClickListener(v -> {
+
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openFragment(
+                        new CreateJoinRoomFragment()
+                );
+            }
+        });
     }
 }

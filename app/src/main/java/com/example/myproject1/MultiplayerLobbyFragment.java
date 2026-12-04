@@ -1,64 +1,98 @@
 package com.example.myproject1;
 
+// استيراد الأدوات اللازمة
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link MultiplayerLobbyFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+// صفحة انتظار اللاعبين في الغرفة
 public class MultiplayerLobbyFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    // تعريف عناصر الصفحة
+    private TextView roomName;
+    private TextView roomCode;
+    private TextView playerCount;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // تعريف أماكن عرض اللاعبين
+    private TextView playerOne;
+    private TextView playerTwo;
+    private TextView playerThree;
+    private TextView playerFour;
 
+    // تعريف الأزرار
+    private Button readyButton;
+    private Button startGameButton;
+
+    // إنشاء الصفحة
     public MultiplayerLobbyFragment() {
-        // Required empty public constructor
+        // مطلوب وجود constructor فارغ
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment MultiplayerLobbyFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static MultiplayerLobbyFragment newInstance(String param1, String param2) {
-        MultiplayerLobbyFragment fragment = new MultiplayerLobbyFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Nullable
+    @Override
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+
+        // فتح تصميم صفحة غرفة المنافسة
+        return inflater.inflate(
+                R.layout.fragment_multiplayer_lobby,
+                container,
+                false
+        );
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_multiplayer_lobby, container, false);
+        super.onViewCreated(view, savedInstanceState);
+
+        // ربط عناصر XML مع Java
+        roomName = view.findViewById(R.id.roomName);
+        roomCode = view.findViewById(R.id.roomCode);
+        playerCount = view.findViewById(R.id.playerCount);
+
+        // ربط أماكن اللاعبين
+        playerOne = view.findViewById(R.id.playerOne);
+        playerTwo = view.findViewById(R.id.playerTwo);
+        playerThree = view.findViewById(R.id.playerThree);
+        playerFour = view.findViewById(R.id.playerFour);
+
+        // ربط الأزرار
+        readyButton = view.findViewById(R.id.readyButton);
+        startGameButton = view.findViewById(R.id.startGameButton);
+
+        // زر تأكيد الاستعداد
+        readyButton.setOnClickListener(v -> {
+
+            // رسالة مؤقتة لحين ربط نظام اللاعبين
+            Toast.makeText(
+                    getContext(),
+                    "You are ready!",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+
+        // زر بدء المنافسة
+        startGameButton.setOnClickListener(v -> {
+
+            // رسالة مؤقتة لحين ربط نظام الغرف
+            Toast.makeText(
+                    getContext(),
+                    "The game will start after database connection",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
     }
 }

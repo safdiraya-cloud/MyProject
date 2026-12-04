@@ -1,64 +1,83 @@
-package com.example.myproject1;
+package com.example.myproject1; // تحديد اسم الحزمة
 
-import android.os.Bundle;
+// استيراد المكتبات اللازمة
+import android.os.Bundle; // لحفظ حالة الشاشة
+import android.view.LayoutInflater; // لإنشاء الواجهة من XML
+import android.view.View; // للتعامل مع عناصر الواجهة
+import android.view.ViewGroup; // الحاوية التي تحتوي الواجهة
+import android.widget.TextView; // للتعامل مع عناصر التصنيفات
+import android.widget.Toast; // لإظهار رسائل قصيرة
 
-import androidx.fragment.app.Fragment;
+import androidx.annotation.NonNull; // للتأكيد أن القيمة ليست null
+import androidx.annotation.Nullable; // للسماح بالقيم null
+import androidx.fragment.app.Fragment; // لاستخدام Fragment
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CategoriesFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+// الكلاس المسؤول عن صفحة التصنيفات
 public class CategoriesFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    // تعريف عناصر التصنيفات الخمسة
+    private TextView scienceCategory;
+    private TextView technologyCategory;
+    private TextView historyCategory;
+    private TextView sportsCategory;
+    private TextView generalCategory;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // المُنشئ الفارغ الخاص بالكلاس
+    public CategoriesFragment() {}
 
-    public CategoriesFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CategoriesFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CategoriesFragment newInstance(String param1, String param2) {
-        CategoriesFragment fragment = new CategoriesFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
+    // إنشاء واجهة صفحة التصنيفات
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+
+        // تحميل واجهة XML الخاصة بالتصنيفات
+        View view = inflater.inflate(
+                R.layout.fragment_categories,
+                container,
+                false
+        );
+
+        // ربط عناصر XML مع متغيرات Java
+        scienceCategory = view.findViewById(R.id.scienceCategory);
+        technologyCategory = view.findViewById(R.id.technologyCategory);
+        historyCategory = view.findViewById(R.id.historyCategory);
+        sportsCategory = view.findViewById(R.id.sportsCategory);
+        generalCategory = view.findViewById(R.id.generalCategory);
+
+        // تحديد ما يحدث عند الضغط على تصنيف Science
+        scienceCategory.setOnClickListener(v ->
+                showCategoryMessage("SCIENCE"));
+
+        // تحديد ما يحدث عند الضغط على تصنيف Technology
+        technologyCategory.setOnClickListener(v ->
+                showCategoryMessage("TECHNOLOGY"));
+
+        // تحديد ما يحدث عند الضغط على تصنيف History
+        historyCategory.setOnClickListener(v ->
+                showCategoryMessage("HISTORY"));
+
+        // تحديد ما يحدث عند الضغط على تصنيف Sports
+        sportsCategory.setOnClickListener(v ->
+                showCategoryMessage("SPORTS"));
+
+        // تحديد ما يحدث عند الضغط على تصنيف General Knowledge
+        generalCategory.setOnClickListener(v ->
+                showCategoryMessage("GENERAL KNOWLEDGE"));
+
+        // إرجاع الواجهة حتى تظهر للمستخدم
+        return view;
     }
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_categories, container, false);
+    // دالة لإظهار اسم التصنيف الذي اختاره المستخدم
+    private void showCategoryMessage(String categoryName) {
+
+        Toast.makeText(
+                requireContext(),
+                "You selected: " + categoryName,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 }

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- الصفحة الرئيسية الخاصة بصاحبة التطبيق لإدارة التريفيا -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!-- عنوان لوحة الإدارة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ADMIN DASHBOARD"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- وصف لوحة الإدارة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage your Trivia application"
+            android:textColor="#C8B8DF"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginBottom="35dp"/>
+
+        <!-- زر إضافة الأسئلة -->
+        <Button
+            android:id="@+id/adminAddQuestions"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="ADD QUESTIONS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- زر إدارة الأسئلة -->
+        <Button
+            android:id="@+id/adminManageQuestions"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="MANAGE QUESTIONS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- زر إدارة التصنيفات -->
+        <Button
+            android:id="@+id/adminManageCategories"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="MANAGE CATEGORIES"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- زر إدارة اللاعبين -->
+        <Button
+            android:id="@+id/adminManagePlayers"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:text="MANAGE PLAYERS"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,64 +1,91 @@
 package com.example.myproject1;
 
+// استيراد الأدوات اللازمة
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CreateJoinRoomFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+// صفحة إنشاء غرفة أو الانضمام إلى غرفة
 public class CreateJoinRoomFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    // تعريف عناصر الصفحة
+    private Button createRoomButton;
+    private Button joinRoomButton;
+    private EditText roomCodeInput;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
+    // إنشاء الصفحة
     public CreateJoinRoomFragment() {
-        // Required empty public constructor
+        // مطلوب وجود constructor فارغ
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CreateJoinRoomFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CreateJoinRoomFragment newInstance(String param1, String param2) {
-        CreateJoinRoomFragment fragment = new CreateJoinRoomFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Nullable
+    @Override
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+
+        // فتح تصميم الصفحة
+        return inflater.inflate(
+                R.layout.fragment_create_join_room,
+                container,
+                false
+        );
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-    }
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_create_join_room, container, false);
+        super.onViewCreated(view, savedInstanceState);
+
+        // ربط عناصر XML مع Java
+        createRoomButton = view.findViewById(R.id.createRoomButton);
+        joinRoomButton = view.findViewById(R.id.joinRoomButton);
+        roomCodeInput = view.findViewById(R.id.roomCodeInput);
+
+        // عند الضغط على زر إنشاء غرفة
+        createRoomButton.setOnClickListener(v -> {
+
+            // رسالة مؤقتة لحين ربط إنشاء الغرف
+            Toast.makeText(
+                    getContext(),
+                    "Room creation will be available after database connection",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+
+        // عند الضغط على زر الانضمام
+        joinRoomButton.setOnClickListener(v -> {
+
+            // قراءة كود الغرفة
+            String roomCode = roomCodeInput.getText()
+                    .toString()
+                    .trim();
+
+            // التأكد من أن المستخدم أدخل كوداً
+            if (TextUtils.isEmpty(roomCode)) {
+
+                roomCodeInput.setError("Please enter the room code");
+                return;
+            }
+
+            // رسالة مؤقتة لحين ربط الغرف
+            Toast.makeText(
+                    getContext(),
+                    "Room joining will be available after database connection",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
     }
 }

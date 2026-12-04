@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صفحة إضافة أسئلة جديدة إلى بنك الأسئلة -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ADD QUESTIONS"
+            android:textColor="#FFFFFF"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- اختيار تصنيف السؤال -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose Category"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <Spinner
+            android:id="@+id/questionCategorySpinner"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:backgroundTint="#FFFFFF"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- كتابة السؤال -->
+        <EditText
+            android:id="@+id/questionInput"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:hint="Enter your question"
+            android:gravity="top"
+            android:padding="14dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- الخيار الأول -->
+        <EditText
+            android:id="@+id/answerAInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Answer A"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- الخيار الثاني -->
+        <EditText
+            android:id="@+id/answerBInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Answer B"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- الخيار الثالث -->
+        <EditText
+            android:id="@+id/answerCInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Answer C"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- الخيار الرابع -->
+        <EditText
+            android:id="@+id/answerDInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Answer D"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- اختيار الإجابة الصحيحة -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Correct Answer"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <Spinner
+            android:id="@+id/correctAnswerSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:backgroundTint="#FFFFFF"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- زر إضافة السؤال -->
+        <Button
+            android:id="@+id/saveQuestionButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="SAVE QUESTION"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="25dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

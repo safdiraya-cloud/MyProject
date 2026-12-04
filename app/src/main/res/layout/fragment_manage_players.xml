@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صفحة إدارة اللاعبين -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MANAGE PLAYERS"
+            android:textColor="#FFFFFF"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="25dp"/>
+
+        <!-- حقل البحث عن لاعب -->
+        <EditText
+            android:id="@+id/searchPlayerInput"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Search by player email"
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="25dp"/>
+
+        <!-- عنوان قائمة اللاعبين -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="REGISTERED PLAYERS"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="15dp"/>
+
+        <!-- رسالة عند عدم وجود لاعبين -->
+        <TextView
+            android:id="@+id/playersEmptyMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No players to display"
+            android:textColor="#C8B8DF"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="20dp"/>
+
+        <!-- مكان عرض قائمة اللاعبين -->
+        <LinearLayout
+            android:id="@+id/playersContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+    </LinearLayout>
+
+</ScrollView>

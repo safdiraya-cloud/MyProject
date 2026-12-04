@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- صفحة إدارة تصنيفات الأسئلة -->
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#180B2B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- عنوان الصفحة -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MANAGE CATEGORIES"
+            android:textColor="#FFFFFF"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- إدخال اسم تصنيف جديد -->
+        <EditText
+            android:id="@+id/categoryNameInput"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:hint="Enter category name"
+            android:padding="14dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#BDB0CC"
+            android:backgroundTint="#A78BC8"
+            android:layout_marginBottom="15dp"/>
+
+        <!-- زر إضافة تصنيف -->
+        <Button
+            android:id="@+id/addCategoryButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="ADD CATEGORY"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#7139A8"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- عنوان قائمة التصنيفات -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="EXISTING CATEGORIES"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="15dp"/>
+
+        <!-- رسالة تظهر عندما لا توجد تصنيفات -->
+        <TextView
+            android:id="@+id/categoriesEmptyMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No categories to display"
+            android:textColor="#C8B8DF"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="15dp"/>
+
+        <!-- مكان عرض التصنيفات -->
+        <LinearLayout
+            android:id="@+id/categoriesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+    </LinearLayout>
+
+</ScrollView>

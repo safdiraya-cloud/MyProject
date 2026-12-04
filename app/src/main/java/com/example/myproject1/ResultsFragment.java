@@ -1,64 +1,136 @@
 package com.example.myproject1;
 
+// استيراد الأدوات اللازمة
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link ResultsFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+
+// صفحة النتائج
 public class ResultsFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    // تعريف عناصر واجهة النتائج
+    private TextView resultMessage;
+    private TextView finalScore;
+    private TextView correctAnswers;
+    private TextView wrongAnswers;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    // تعريف الأزرار
+    private Button playAgainButton;
+    private Button homeButton;
 
+    // متغيرات لتخزين نتيجة اللاعب
+    private int score = 0;
+    private int correct = 0;
+    private int wrong = 0;
+    private int total = 0;
+
+    // إنشاء صفحة النتائج
     public ResultsFragment() {
-        // Required empty public constructor
+        // مطلوب وجود constructor فارغ
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment ResultsFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static ResultsFragment newInstance(String param1, String param2) {
+    // استقبال النتائج من صفحة الكويز
+    public static ResultsFragment newInstance(
+            int score, int correct, int wrong, int total) {
+
         ResultsFragment fragment = new ResultsFragment();
+
+        // تخزين النتائج لإرسالها إلى الصفحة
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
+        args.putInt("score", score);
+        args.putInt("correct", correct);
+        args.putInt("wrong", wrong);
+        args.putInt("total", total);
+
         fragment.setArguments(args);
+
         return fragment;
     }
 
+    @Nullable
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
+
+        // فتح تصميم صفحة النتائج
+        return inflater.inflate(
+                R.layout.fragment_results,
+                container,
+                false
+        );
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_results, container, false);
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        // ربط عناصر XML مع Java
+        resultMessage = view.findViewById(R.id.resultMessage);
+        finalScore = view.findViewById(R.id.finalScore);
+        correctAnswers = view.findViewById(R.id.correctAnswers);
+        wrongAnswers = view.findViewById(R.id.wrongAnswers);
+
+        playAgainButton = view.findViewById(R.id.playAgainButton);
+        homeButton = view.findViewById(R.id.homeButton);
+
+        // استقبال النتائج المرسلة من صفحة الكويز
+        if (getArguments() != null) {
+
+            score = getArguments().getInt("score", 0);
+            correct = getArguments().getInt("correct", 0);
+            wrong = getArguments().getInt("wrong", 0);
+            total = getArguments().getInt("total", 0);
+        }
+
+        // عرض النتيجة النهائية
+        finalScore.setText(score + " / " + total);
+
+        // عرض عدد الإجابات الصحيحة
+        correctAnswers.setText("Correct Answers: " + correct);
+
+        // عرض عدد الإجابات الخاطئة
+        wrongAnswers.setText("Wrong Answers: " + wrong);
+
+        // تحديد رسالة مناسبة حسب الأداء
+        if (total > 0 && correct == total) {
+            resultMessage.setText("Perfect Score!");
+
+        } else if (correct > wrong) {
+            resultMessage.setText("Great Job!");
+
+        } else {
+            resultMessage.setText("Keep Practicing!");
+        }
+
+        // زر إعادة اللعب
+        playAgainButton.setOnClickListener(v -> {
+
+            // العودة إلى صفحة التصنيفات لاختيار لعبة جديدة
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).openFragment(
+                        new CategoriesFragment()
+                );
+            }
+        });
+
+        // زر العودة إلى الصفحة الرئيسية
+        homeButton.setOnClickListener(v -> {
+
+            if (getActivity() instanceof MainActivity) {
+                ((MainActivity) getActivity()).showHome();
+            }
+        });
     }
 }
