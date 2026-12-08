@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TRIVIA</string>
+
+    <!-- القائمة الجانبية والتنقل -->
+    <string name="menu_icon">☰</string>
+    <string name="drawer_title">TRIVIA MENU</string>
+    <string name="drawer_main_section">MAIN MENU</string>
+    <string name="drawer_admin_section">ADMIN PANEL</string>
+    <string name="nav_home">⌂   Home</string>
+    <string name="nav_categories">▦   Categories</string>
+    <string name="nav_arena">⚔   Arena</string>
+    <string name="nav_profile">♙   Profile</string>
+    <string name="nav_admin_dashboard">⚙   Dashboard</string>
+    <string name="nav_add_questions">+   Add Questions</string>
+    <string name="nav_manage_questions">✎   Manage Questions</string>
+    <string name="nav_manage_categories">▤   Manage Categories</string>
+    <string name="nav_manage_players">♙   Manage Players</string>
+
+    <!-- المصادقة -->
+    <string name="hint_name">Full Name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="link_forgot_password">Forgot Password?</string>
+    <string name="link_register">Don\'t have an account? Register</string>
+    <string name="title_create_account">Create Account</string>
+    <string name="btn_register">REGISTER</string>
+    <string name="link_back_to_login">Already have an account? Login</string>
+    <string name="title_forgot_password">Forgot Password?</string>
+    <string name="desc_forgot_password">Enter your email address to reset your password.</string>
+    <string name="btn_send_reset">SEND RESET LINK</string>
+
+    <!-- الصفحة الرئيسية والتصنيفات -->
+    <string name="title_home">WELCOME TO TRIVIA</string>
+    <string name="subtitle_home">Test your knowledge solo or challenge your friends live!</string>
+    <string name="btn_solo_play">SOLO PLAY</string>
+    <string name="btn_multiplayer_arena">MULTIPLAYER ARENA</string>
+    <string name="title_categories">CATEGORIES</string>
+    <string name="subtitle_categories">Choose your favorite topic!</string>
+    <string name="empty_categories">No categories to display</string>
+
+    <!-- شاشة الأسئلة والنتائج الفردية -->
+    <string name="default_timer">00:30</string>
+    <string name="btn_next_question">NEXT QUESTION</string>
+    <string name="title_quiz_results">QUIZ RESULTS</string>
+    <string name="msg_great_job">Great Job!</string>
+    <string name="title_performance">YOUR PERFORMANCE</string>
+    <string name="btn_play_again">PLAY AGAIN</string>
+    <string name="btn_back_home">BACK TO HOME</string>
+
+    <!-- المنافسة الجماعية -->
+    <string name="title_multiplayer">MULTIPLAYER</string>
+    <string name="subtitle_multiplayer">Play with your friends and compete together!</string>
+    <string name="title_create_room">CREATE A ROOM</string>
+    <string name="desc_create_room">Create a new room and invite your friends using a room code.</string>
+    <string name="btn_create_room">CREATE ROOM</string>
+    <string name="title_join_room">JOIN A ROOM</string>
+    <string name="desc_join_room">Enter the room code shared by your friend.</string>
+    <string name="hint_room_code">Enter Room Code</string>
+    <string name="btn_join_room">JOIN ROOM</string>
+    <string name="title_lobby">MULTIPLAYER LOBBY</string>
+    <string name="title_players_in_room">PLAYERS IN ROOM</string>
+    <string name="btn_ready">I\'M READY</string>
+    <string name="btn_start_game">START GAME</string>
+    <string name="title_battle_results">BATTLE RESULTS</string>
+    <string name="title_winner">WINNER</string>
+    <string name="title_leaderboard">LEADERBOARD</string>
+    <string name="btn_home">HOME</string>
+
+    <!-- الملف الشخصي -->
+    <string name="title_profile">MY PROFILE</string>
+    <string name="title_statistics">MY STATISTICS</string>
+    <string name="btn_edit_profile">EDIT PROFILE</string>
+    <string name="btn_logout">LOG OUT</string>
+
+    <!-- لوحة الإدارة -->
+    <string name="title_admin_dashboard">ADMIN DASHBOARD</string>
+    <string name="subtitle_admin_dashboard">Manage your Trivia application</string>
+    <string name="btn_add_questions">ADD QUESTIONS</string>
+    <string name="btn_manage_questions">MANAGE QUESTIONS</string>
+    <string name="btn_manage_categories">MANAGE CATEGORIES</string>
+    <string name="btn_manage_players">MANAGE PLAYERS</string>
+
+    <string name="label_choose_category">Choose Category</string>
+    <string name="hint_enter_question">Enter your question</string>
+    <string name="hint_answer_a">Answer A</string>
+    <string name="hint_answer_b">Answer B</string>
+    <string name="hint_answer_c">Answer C</string>
+    <string name="hint_answer_d">Answer D</string>
+    <string name="label_correct_answer">Correct Answer</string>
+    <string name="btn_save_question">SAVE QUESTION</string>
+
+    <string name="label_filter_category">Filter by Category</string>
+    <string name="empty_questions">No questions to display</string>
+
+    <string name="hint_category_name">Enter category name</string>
+    <string name="hint_category_desc">Enter category description</string>
+    <string name="btn_choose_image">CHOOSE IMAGE</string>
+    <string name="btn_add_category">ADD CATEGORY</string>
+    <string name="title_existing_categories">EXISTING CATEGORIES</string>
+
+    <string name="hint_search_player">Search by player email</string>
+    <string name="title_registered_players">REGISTERED PLAYERS</string>
+    <string name="empty_players">No players to display</string>
+
+    <!-- رسائل التحقق والأخطاء والعمليات العامة -->
+    <string name="err_empty_fields">Please fill in all required fields</string>
+    <string name="err_invalid_email">Please enter a valid email address</string>
+    <string name="err_short_password">Password must be at least 6 characters</string>
+    <string name="msg_loading">Loading...</string>
+    <string name="btn_save">SAVE</string>
+    <string name="btn_cancel">CANCEL</string>
+    <string name="btn_delete">DELETE</string>
+    <string name="btn_edit">EDIT</string>
+</resources>

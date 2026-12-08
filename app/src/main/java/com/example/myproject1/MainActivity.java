@@ -49,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
         // ربط واجهة النشاط
         setContentView(R.layout.activity_main);
+        navAdminDashboard = findViewById(R.id.navAdminDashboard);
 
         // الحصول على Firebase Authentication
         auth = FirebaseAuth.getInstance();
@@ -164,8 +165,16 @@ public class MainActivity extends AppCompatActivity {
                 openFragment(new ProfileFragment()));
 
         // لوحة الإدارة
-        navAdminDashboard.setOnClickListener(v ->
-                openFragment(new AdminDashboardFragment()));
+        navAdminDashboard.setOnClickListener(v -> {
+
+            Toast.makeText(
+                    MainActivity.this,
+                    "Dashboard button clicked!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            openAdminPage(new AdminDashboardFragment());
+        });
 
         // إضافة الأسئلة
         navAddQuestions.setOnClickListener(v ->
@@ -323,5 +332,42 @@ public class MainActivity extends AppCompatActivity {
 
         // فحص صلاحية المستخدم
         checkAdminRole();
+    }
+    // فتح صفحات الإدارة بعد التأكد من صلاحية Admin
+    private void openAdminPage(Fragment fragment) {
+
+        // التأكد من وجود مستخدم مسجل الدخول
+        if (auth.getCurrentUser() == null) {
+            Toast.makeText(this, "Please login first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // الحصول على رقم المستخدم
+        String userId = auth.getCurrentUser().getUid();
+
+        // قراءة صلاحية المستخدم من Firebase
+        FirebaseDatabase.getInstance()
+                .getReference("Users")
+                .child(userId)
+                .child("role")
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    String role = snapshot.getValue(String.class);
+
+                    // إذا كان المستخدم Admin نفتح الصفحة
+                    if ("admin".equalsIgnoreCase(role)) {
+                        isAdmin = true;
+                        showAdminMenu();
+                        openFragment(fragment);
+                    } else {
+                        Toast.makeText(this, "Access denied", Toast.LENGTH_SHORT).show();
+                    }
+
+                })
+                .addOnFailureListener(error -> {
+                    Toast.makeText(this, "Firebase Error: " + error.getMessage(),
+                            Toast.LENGTH_LONG).show();
+                });
     }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خلفيات الشاشات والكروت -->
+    <color name="bg_primary">#180B2B</color>
+    <color name="bg_surface">#21143A</color>
+    <color name="bg_card_elevated">#2B1B4A</color>
+
+    <!-- الألوان البنفسجية الأساسية والتمييز -->
+    <color name="purple_primary">#7139A8</color>
+    <color name="purple_accent">#B99AEF</color>
+    <color name="purple_light">#D8C9F0</color>
+    <color name="purple_muted">#A78BCB</color>
+    <color name="purple_border">#604879</color>
+
+    <!-- ألوان النصوص -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#D8C9F0</color>
+    <color name="text_hint">#BDB0CC</color>
+    <color name="text_dark">#180B2B</color>
+
+    <!-- ألوان التنبيه والحالات وحقول الإدخال -->
+    <color name="btn_danger">#8B2942</color>
+    <color name="status_correct">#2E7D32</color>
+    <color name="status_wrong">#C62828</color>
+    <color name="input_bg_light">#FFFFFF</color>
+</resources>
