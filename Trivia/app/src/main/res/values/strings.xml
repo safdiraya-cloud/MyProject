@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name">TRIVIA</string>
 
     <!-- القائمة الجانبية والتنقل -->
@@ -18,18 +18,21 @@
     <string name="nav_manage_players">♙   Manage Players</string>
 
     <!-- المصادقة -->
+    <string name="title_login">Login</string>
     <string name="hint_name">Full Name</string>
     <string name="hint_email">Email</string>
     <string name="hint_password">Password</string>
     <string name="btn_login">LOGIN</string>
     <string name="link_forgot_password">Forgot Password?</string>
     <string name="link_register">Don\'t have an account? Register</string>
+    <string name="link_go_to_signup">Don\'t have an account? Register</string>
     <string name="title_create_account">Create Account</string>
     <string name="btn_register">REGISTER</string>
     <string name="link_back_to_login">Already have an account? Login</string>
     <string name="title_forgot_password">Forgot Password?</string>
     <string name="desc_forgot_password">Enter your email address to reset your password.</string>
     <string name="btn_send_reset">SEND RESET LINK</string>
+    <string name="msg_reset_email_sent">Password reset link has been sent to your email</string>
 
     <!-- الصفحة الرئيسية والتصنيفات -->
     <string name="title_home">WELCOME TO TRIVIA</string>
@@ -113,4 +116,6 @@
     <string name="btn_cancel">CANCEL</string>
     <string name="btn_delete">DELETE</string>
     <string name="btn_edit">EDIT</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
